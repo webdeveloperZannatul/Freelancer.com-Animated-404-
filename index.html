@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — We almost found your page | Freelancer.com</title>
+<meta name="description" content="The Runaway Page: we almost found your page. It keeps slipping away — let’s build something easier to find.">
+<meta name="robots" content="noindex">
+<!-- Freelancer Favicon -->
+<link rel="icon" type="image/x-icon" href="https://www.freelancer.com/favicon.ico">
+<script>
+/* Set theme before paint to avoid flash */
+(function(){
+  var t = null;
+  try { t = localStorage.getItem('fl-theme'); } catch(e){}
+  if(!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.style.colorScheme = t;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* ============ Design tokens ============ */
+  :root{
+    --pink:#E60278; --pink-d:#C40267;
+    --gold:#E1B000; --yellow:#FFD747; --blue:#1772EB;
+    --cream:#FAF1DB;
+    --bg:#FFFFFF; --header-bg:#FFFFFF;
+    --ink:#141B2D; --muted:#5B6577;
+    --border:#E7EAEF;
+    --panel:#FAF1DB; --panel-border:#EFE3C2;
+    --paper:#FFFFFF; --line:#1E2740;
+    --shadow:rgba(20,27,45,.08);
+    --dot:rgba(20,27,45,.10);
+    --bird:#1DA9F6;
+    --focus:#1772EB;
+    --panel-shadow:0 10px 30px rgba(20,27,45,.08);
+  }
+  [data-theme="dark"]{
+    --bg:#0D1424; --header-bg:#0D1424;
+    --ink:#F2F5FB; --muted:#A7B2C7;
+    --border:#22304D;
+    --panel:#16223B; --panel-border:#243356;
+    --paper:#1D2A48; --line:#E9EEF7;
+    --shadow:rgba(0,0,0,.45);
+    --dot:rgba(233,238,247,.10);
+    --focus:#6FB0FF;
+    --panel-shadow:0 12px 34px rgba(0,0,0,.45);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Roboto',system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink);
+    font-size:16px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    transition:background .25s ease, color .25s ease;
+  }
+  :focus-visible{outline:3px solid var(--focus); outline-offset:2px; border-radius:6px;}
+  a{color:inherit; text-decoration:none;}
+  button{font:inherit; color:inherit; background:none; border:0; cursor:pointer;}
+
+  .container{max-width:1160px; margin:0 auto; padding:0 24px;}
+  .visually-hidden{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+  .skip-link{position:absolute; left:12px; top:-60px; z-index:200; background:var(--pink); color:#fff; padding:10px 16px; border-radius:8px; font-weight:700; transition:top .2s;}
+  .skip-link:focus{top:12px;}
+
+  /* ============ Header ============ */
+  .site-header{
+    position:sticky; top:0; z-index:100;
+    background:var(--header-bg);
+    border-bottom:1px solid var(--border);
+    transition:background .25s ease, border-color .25s ease;
+  }
+  .header-inner{display:flex; align-items:center; gap:22px; height:72px;}
+  .brand{display:flex; align-items:center; gap:9px; flex-shrink:0;}
+  .brand svg{display:block;}
+  .brand .wordmark{
+    font-weight:700; font-size:22px; letter-spacing:-.03em;
+    color:var(--ink); line-height:1; transform:translateY(-1px);
+  }
+  .main-nav{display:flex; align-items:center; gap:4px; margin-left:6px;}
+  .nav-item{position:relative;}
+  .nav-link{
+    display:flex; align-items:center; gap:6px;
+    min-height:44px; padding:0 12px; border-radius:8px;
+    font-weight:500; font-size:15px; color:var(--ink);
+    transition:background .15s ease;
+  }
+  .nav-link:hover{background:rgba(120,130,160,.10);}
+  .nav-link .chev{transition:transform .2s ease;}
+  .nav-item.open .chev{transform:rotate(180deg);}
+  .dropdown{
+    position:absolute; top:calc(100% + 4px); left:0; min-width:248px;
+    background:var(--bg); border:1px solid var(--border); border-radius:12px;
+    padding:8px; box-shadow:0 14px 36px rgba(10,15,30,.16);
+    opacity:0; visibility:hidden; transform:translateY(-6px);
+    transition:opacity .18s ease, transform .18s ease, visibility .18s;
+    z-index:120;
+  }
+  .nav-item.open .dropdown{opacity:1; visibility:visible; transform:translateY(0);}
+  .dropdown a{
+    display:block; padding:11px 12px; border-radius:8px;
+    font-size:14.5px; font-weight:500; color:var(--ink);
+  }
+  .dropdown a:hover{background:rgba(23,114,235,.10); color:var(--blue);}
+  [data-theme="dark"] .dropdown a:hover{color:#8FBCFF;}
+
+  .header-actions{margin-left:auto; display:flex; align-items:center; gap:6px;}
+  .link-btn{
+    display:inline-flex; align-items:center; min-height:44px; padding:0 12px;
+    font-weight:500; font-size:15px; border-radius:8px; color:var(--ink);
+    transition:background .15s ease;
+  }
+  .link-btn:hover{background:rgba(120,130,160,.10);}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    min-height:44px; padding:11px 22px; border-radius:8px;
+    font-weight:700; font-size:15px; border:0; cursor:pointer;
+    transition:background .15s ease, transform .15s ease, box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--pink); color:#fff;
+    box-shadow:0 2px 8px rgba(230,2,120,.28);
+  }
+  .btn-primary:hover{background:var(--pink-d); transform:translateY(-1px); box-shadow:0 6px 16px rgba(230,2,120,.32);}
+  .btn-primary:active{transform:translateY(0);}
+  .btn-sm{padding:9px 16px; min-height:40px; font-size:14px;}
+  .btn .arrow-bubble{
+    width:26px; height:26px; border-radius:50%;
+    background:rgba(255,255,255,.20); display:grid; place-items:center; flex-shrink:0;
+    transition:transform .2s ease;
+  }
+  .btn:hover .arrow-bubble{transform:translateX(3px);}
+
+  .icon-btn{
+    width:44px; height:44px; border-radius:10px;
+    display:grid; place-items:center; color:var(--ink);
+    transition:background .15s ease;
+  }
+  .icon-btn:hover{background:rgba(120,130,160,.12);}
+  .theme-toggle .ic-sun{display:none;}
+  .theme-toggle .ic-moon{display:block;}
+  [data-theme="dark"] .theme-toggle .ic-sun{display:block;}
+  [data-theme="dark"] .theme-toggle .ic-moon{display:none;}
+
+  .hamburger{display:none;}
+  .hamburger .ic-close{display:none;}
+  .hamburger.open .ic-close{display:block;}
+  .hamburger.open .ic-burger{display:none;}
+
+  /* Mobile menu */
+  .mobile-menu{
+    display:none; background:var(--bg); border-bottom:1px solid var(--border);
+    padding:4px 16px 18px;
+  }
+  .mobile-menu.open{display:block; animation:slideDown .22s ease;}
+  @keyframes slideDown{from{opacity:0; transform:translateY(-8px);} to{opacity:1; transform:translateY(0);}}
+  .m-toggle{
+    width:100%; display:flex; align-items:center; justify-content:space-between;
+    min-height:52px; font-weight:500; font-size:16px; color:var(--ink);
+    border-bottom:1px solid var(--border);
+  }
+  .m-toggle .chev{transition:transform .2s ease;}
+  .m-group.open .chev{transform:rotate(180deg);}
+  .m-sub{max-height:0; overflow:hidden; transition:max-height .28s ease;}
+  .m-group.open .m-sub{max-height:320px;}
+  .m-sub a{display:block; padding:12px 14px; font-size:15px; color:var(--muted); border-radius:8px;}
+  .m-sub a:hover{color:var(--blue); background:rgba(23,114,235,.08);}
+  .m-links{display:flex; gap:10px; padding-top:16px;}
+  .m-links .m-link{
+    flex:1; min-height:48px; display:grid; place-items:center;
+    border:1px solid var(--border); border-radius:10px; font-weight:700; font-size:15px;
+  }
+  .m-links .m-link.accent{background:var(--pink); border-color:var(--pink); color:#fff;}
+
+  /* ============ Hero ============ */
+  .hero{
+    display:grid; grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+    gap:56px; align-items:center;
+    padding-top:56px; padding-bottom:40px;
+  }
+  .hero-copy{animation:riseIn .55s ease both;}
+  .hero-art{animation:riseIn .55s .12s ease both;}
+  @keyframes riseIn{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+
+  .status{display:flex; align-items:center; gap:12px; margin-bottom:20px;}
+  .chip{
+    display:inline-block; padding:3px 9px; border:1px solid var(--border);
+    border-radius:6px; font-weight:700; font-size:13px; color:var(--muted);
+    background:rgba(120,130,160,.06);
+  }
+  .status .status-text{font-weight:500; font-size:14px; color:var(--muted);}
+  h1{
+    font-weight:900; font-size:clamp(2.35rem, 4.6vw, 3.55rem);
+    line-height:1.06; letter-spacing:-.015em; color:var(--ink);
+    margin-bottom:22px; max-width:12ch;
+  }
+  h1 .wavy{
+    text-decoration:underline wavy var(--gold);
+    text-decoration-thickness:4px; text-underline-offset:9px;
+  }
+  .lede{
+    font-size:17px; color:var(--muted); max-width:40ch; margin-bottom:30px;
+  }
+  .cta-row{display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+
+  /* Illustration panel */
+  .panel{
+    position:relative; background:var(--panel);
+    border:1px solid var(--panel-border); border-radius:20px;
+    overflow:hidden; box-shadow:var(--panel-shadow);
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .panel:hover{transform:translateY(-3px);}
+  .panel svg{display:block; width:100%; height:auto;}
+  .live-badge{
+    position:absolute; top:14px; right:14px;
+    display:flex; align-items:center; gap:7px;
+    background:rgba(20,27,45,.78); color:#fff;
+    -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+    padding:5px 11px; border-radius:999px;
+    font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .live-dot{width:8px; height:8px; border-radius:50%; background:var(--pink); animation:livePulse 1.5s ease infinite;}
+  @keyframes livePulse{0%,100%{opacity:1; transform:scale(1);}50%{opacity:.45; transform:scale(.8);}}
+
+  .stage-controls{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    margin-top:14px;
+  }
+  .ctl{
+    width:44px; height:44px; border-radius:50%;
+    border:1px solid var(--border); display:grid; place-items:center;
+    color:var(--ink); background:var(--bg);
+    transition:background .15s ease, transform .15s ease, border-color .15s ease;
+  }
+  .ctl:hover{background:rgba(120,130,160,.10); transform:translateY(-1px);}
+  .ctl:active{transform:translateY(0);}
+  .ctl .ic-play{display:none;}
+  .ctl.paused .ic-pause{display:none;}
+  .ctl.paused .ic-play{display:block;}
+  .stage-caption{font-size:13.5px; color:var(--muted);}
+  .stage-caption strong{color:var(--ink); font-weight:700;}
+
+  /* ============ Help links ============ */
+  .help-links{border-top:1px solid var(--border); padding:10px 24px 56px;}
+  .help-inner{display:flex; gap:8px 34px; flex-wrap:wrap;}
+  .help-inner a{
+    display:inline-flex; align-items:center; min-height:44px;
+    font-weight:500; font-size:15px; color:var(--ink);
+    border-bottom:2px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .help-inner a:hover{color:var(--pink); border-color:var(--pink);}
+
+  /* ============ SVG stage animation ============ */
+  #stage.paused *{animation-play-state:paused !important;}
+  #stage.noanim *{animation:none !important;}
+
+  #armF,#hammer,#boHop,#ex1,#ex2,#ex3,#rtEyes,#spark1,#spark2{transform-box:view-box;}
+  #armF{transform-origin:102px 400px; animation:armK 6s ease-in-out infinite;}
+  #hammer{transform-origin:477px 150px; animation:hammerK 6s ease-in-out infinite;}
+  #boHop{transform-origin:368px 410px; animation:boHopK 6s ease-in-out infinite;}
+  #ex1{transform-origin:84px 346px; animation:exK 6s ease-in-out infinite;}
+  #ex2{transform-origin:368px 342px; animation:exK 6s ease-in-out infinite;}
+  #ex3{transform-origin:467px 104px; animation:exK 6s ease-in-out infinite;}
+  #spark1{transform-origin:122px 62px; animation:sparkK 6s ease-in-out infinite;}
+  #spark2{transform-origin:56px 122px; animation:sparkK 6s .06s ease-in-out infinite;}
+  #rtEyes{transform-origin:0px 5px; animation:blinkK 6s ease-in-out infinite;}
+
+  #rt{animation:rtTravelK 6s ease-in-out infinite; cursor:pointer;}
+  #rt:focus{outline:none;}
+  #rt:focus-visible .tile-body{stroke:var(--blue); stroke-width:6;}
+  .bob{animation:bobK 6s ease-in-out infinite;}
+  #rtWig{animation:rtWigK 6s ease-in-out infinite;}
+  #rtPoke.poked{animation:pokeK .55s ease;}
+  #bo{animation:boTravelK 6s ease-in-out infinite;}
+  #fmHop{animation:fmHopK 6s ease-in-out infinite;}
+  #hatF{animation:hatPopK 6s ease-in-out infinite;}
+  #lg{animation:lgHopK 6s ease-in-out infinite;}
+  #trail{animation:trailK 6s linear infinite;}
+
+  @keyframes bobK{
+    0%{transform:translateY(0)} 3%{transform:translateY(-4px)} 6%{transform:translateY(0)}
+    9%{transform:translateY(-4px)} 12%{transform:translateY(0)} 15%{transform:translateY(-4px)}
+    18%{transform:translateY(0)} 21%{transform:translateY(-4px)} 24%{transform:translateY(0)}
+    84%{transform:translateY(0)} 87%{transform:translateY(-4px)} 90%{transform:translateY(0)}
+    93%{transform:translateY(-4px)} 96%{transform:translateY(0)} 100%{transform:translateY(0)}
+  }
+  @keyframes rtTravelK{
+    0%{transform:translate(458px,347px) rotate(0deg);}
+    26%{transform:translate(368px,347px) rotate(0deg);}
+    40%{transform:translate(378px,304px) rotate(-4deg);}
+    46%{transform:translate(378px,246px) rotate(3deg);}
+    48%{transform:translate(372px,241px) rotate(-9deg);}
+    50%{transform:translate(384px,241px) rotate(9deg);}
+    52%{transform:translate(378px,246px) rotate(0deg);}
+    55%{transform:translate(340px,196px) rotate(-60deg);}
+    59%{transform:translate(210px,110px) rotate(150deg);}
+    63%{transform:translate(86px,84px) rotate(350deg);}
+    65%{transform:translate(86px,84px) rotate(360deg);}
+    84%{transform:translate(86px,84px) rotate(360deg);}
+    90%{transform:translate(300px,70px) rotate(360deg);}
+    96%{transform:translate(470px,225px) rotate(360deg);}
+    100%{transform:translate(458px,347px) rotate(360deg);}
+  }
+  @keyframes rtWigK{
+    0%,64%{transform:rotate(0deg);} 67%{transform:rotate(-11deg);}
+    71%{transform:rotate(9deg);} 75%{transform:rotate(-6deg);}
+    79%,100%{transform:rotate(0deg);}
+  }
+  @keyframes boTravelK{
+    0%{transform:translateX(90px);} 26%{transform:translateX(0);}
+    84%{transform:translateX(0);} 98%{transform:translateX(90px);}
+    100%{transform:translateX(90px);}
+  }
+  @keyframes boHopK{
+    0%,58%{transform:translate(0,0) rotate(0deg);}
+    61%{transform:translate(0,-16px) rotate(-9deg);}
+    66%{transform:translate(0,-2px) rotate(-2deg);}
+    70%{transform:translate(-12px,-12px) rotate(-7deg);}
+    76%{transform:translate(-6px,-2px) rotate(-2deg);}
+    80%,100%{transform:translate(0,0) rotate(0deg);}
+  }
+  @keyframes fmHopK{
+    0%,59%{transform:translateY(0);} 62%{transform:translateY(-12px);}
+    66%{transform:translateY(0);} 72%{transform:translateY(-16px);}
+    78%,100%{transform:translateY(0);}
+  }
+  @keyframes armK{
+    0%{transform:rotate(18deg);} 9%{transform:rotate(-38deg);}
+    56%{transform:rotate(-38deg);} 60%{transform:rotate(-125deg);}
+    70%{transform:rotate(-125deg);} 74%{transform:rotate(-95deg);}
+    77%{transform:rotate(-125deg);} 82%{transform:rotate(-38deg);}
+    100%{transform:rotate(18deg);}
+  }
+  @keyframes hatPopK{
+    0%,59%{transform:translateY(0);} 62%{transform:translateY(-8px);}
+    67%{transform:translateY(0);} 72%{transform:translateY(-5px);}
+    77%,100%{transform:translateY(0);}
+  }
+  @keyframes hammerK{
+    0%{transform:rotate(0deg);} 4%{transform:rotate(-44deg);} 8%{transform:rotate(0deg);}
+    12%{transform:rotate(-44deg);} 16%{transform:rotate(0deg);}
+    20%{transform:rotate(-44deg);} 24%{transform:rotate(0deg);}
+    28%{transform:rotate(-44deg);} 32%{transform:rotate(0deg);}
+    36%{transform:rotate(-44deg);} 40%{transform:rotate(0deg);}
+    44%{transform:rotate(-44deg);} 48%,100%{transform:rotate(0deg);}
+  }
+  @keyframes lgHopK{
+    0%,59%{transform:translateY(0);} 62%{transform:translateY(-10px);}
+    66%{transform:translateY(0);} 71%{transform:translateY(-7px);}
+    76%,100%{transform:translateY(0);}
+  }
+  @keyframes exK{
+    0%,59%{opacity:0; transform:scale(.2);}
+    62%{opacity:1; transform:scale(1.25);}
+    65%{opacity:1; transform:scale(1);}
+    86%{opacity:1; transform:scale(1);}
+    93%{opacity:0; transform:scale(.5);}
+    100%{opacity:0; transform:scale(.2);}
+  }
+  @keyframes trailK{
+    0%,53%{opacity:0; stroke-dashoffset:0;}
+    55%{opacity:.9; stroke-dashoffset:0;}
+    63%{opacity:.9; stroke-dashoffset:-48;}
+    66%,100%{opacity:0; stroke-dashoffset:-48;}
+  }
+  @keyframes sparkK{
+    0%,58%{opacity:0; transform:scale(.3) rotate(0deg);}
+    62%{opacity:1; transform:scale(1.15) rotate(20deg);}
+    68%{opacity:1; transform:scale(1) rotate(30deg);}
+    76%,100%{opacity:0; transform:scale(.4) rotate(45deg);}
+  }
+  @keyframes blinkK{
+    0%,72%{transform:scaleY(1);} 74%{transform:scaleY(.15);}
+    76%,100%{transform:scaleY(1);}
+  }
+  @keyframes pokeK{
+    0%{transform:translateY(0) rotate(0deg);}
+    25%{transform:translateY(-10px) rotate(-14deg);}
+    55%{transform:translateY(-4px) rotate(12deg);}
+    100%{transform:translateY(0) rotate(0deg);}
+  }
+
+  /* ============ Reduced motion ============ */
+  @media (prefers-reduced-motion: reduce){
+    #stage *{animation:none !important;}
+    .live-dot{animation:none;}
+    .hero-copy,.hero-art,.mobile-menu.open{animation:none;}
+    .stage-controls .ctl{display:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ============ Responsive ============ */
+  @media (max-width:1020px){
+    .main-nav,.login,.signup{display:none;}
+    .hamburger{display:grid;}
+    .hero{grid-template-columns:1fr; gap:38px; padding-top:40px;}
+    h1{max-width:16ch;}
+  }
+  @media (max-width:520px){
+    .container{padding:0 18px;}
+    .header-inner{gap:10px; height:64px;}
+    .brand .wordmark{font-size:19px;}
+    .brand svg{width:26px; height:auto;}
+    .btn-sm{padding:8px 12px; font-size:13.5px;}
+    .hero{padding-top:32px; gap:30px;}
+    .lede{font-size:16px;}
+    .help-links{padding:8px 18px 48px;}
+    .help-inner{gap:4px 26px;}
+  }
+  /* Freelancer Light and Dark Mode Logo */
+
+.brand-logo {
+    position: relative;
+    display: block;
+    width: 110px;
+    height: 30px;
+}
+
+.brand-logo img {
+    display: block;
+    width: 110px;
+    height: 30px;
+}
+  .brand-logo .logo-white {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    filter: brightness(0) invert(1);
+    clip-path: inset(0 0 0 23%);
+    pointer-events: none;
+}
+
+/*.brand-logo .logo-white {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    filter: brightness(0) invert(1);
+    clip-path: inset(0 0 0 28%);
+    pointer-events: none;
+}*/
+
+/* Dark Mode Logo */
+[data-theme="dark"] .brand-logo .logo-white {
+    display: block;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================= Header ================= -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="https://www.freelancer.com" aria-label="Freelancer — home">
+      <!-- Official-style origami hummingbird mark (inline SVG, recolors per theme) -->
+    <span class="brand-logo">
+    <img class="logo-original" style="width:120px; height:30px;"
+         src="https://i.postimg.cc/9MbYR1cC/finlogoprint-(1).png"
+         alt="Freelancer">
+
+    <img class="logo-white" style="width:120px; height:30px;"
+         src="https://i.postimg.cc/9MbYR1cC/finlogoprint-(1).png"
+         alt="" aria-hidden="true">
+    </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary">
+      <div class="nav-item">
+        <button class="nav-link" aria-expanded="false" aria-haspopup="true">Hire Freelancers
+          <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="dropdown">
+          <a href="https://www.freelancer.com/freelancers/">Browse freelancers by skill</a>
+          <a href="https://www.freelancer.com/agencies/">Browse agencies</a>
+          <a href="https://www.freelancer.com/projects/">Project catalog</a>
+          <a href="https://www.freelancer.com/recruiter/">Recruiter services</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link" aria-expanded="false" aria-haspopup="true">Find Work
+          <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="dropdown">
+          <a href="https://www.freelancer.com/jobs/">Browse projects</a>
+          <a href="https://www.freelancer.com/contests/">Browse contests</a>
+          <a href="https://www.freelancer.com/certifications/">Get certified</a>
+          <a href="https://www.freelancer.com/membership/">Freelancer Plus</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link" aria-expanded="false" aria-haspopup="true">Solutions
+          <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="dropdown">
+          <a href="https://www.freelancer.com/enterprise/">Enterprise solutions</a>
+          <a href="https://www.freelancer.com/verified/">Verified by Freelancer</a>
+          <a href="https://www.freelancer.com/local/">Local jobs</a>
+          <a href="https://www.freelancer.com/support/">Payment protection</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <a class="link-btn login" href="https://www.freelancer.com/login">Log In</a>
+      <a class="link-btn signup" href="https://www.freelancer.com/signup">Sign Up</a>
+      <a class="btn btn-primary btn-sm" href="https://www.freelancer.com/projects/post/">Post a Project</a>
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="ic-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        <svg class="ic-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="ic-burger" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17M3.5 12h17M3.5 18h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="ic-close" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <nav aria-label="Mobile navigation">
+      <div class="m-group">
+        <button class="m-toggle" aria-expanded="false" aria-controls="msub1">Hire Freelancers
+          <svg class="chev" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="m-sub" id="msub1">
+          <a href="https://www.freelancer.com/freelancers/">Browse freelancers by skill</a>
+          <a href="https://www.freelancer.com/agencies/">Browse agencies</a>
+          <a href="https://www.freelancer.com/projects/">Project catalog</a>
+        </div>
+      </div>
+      <div class="m-group">
+        <button class="m-toggle" aria-expanded="false" aria-controls="msub2">Find Work
+          <svg class="chev" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="m-sub" id="msub2">
+          <a href="https://www.freelancer.com/jobs/">Browse projects</a>
+          <a href="https://www.freelancer.com/contests/">Browse contests</a>
+          <a href="https://www.freelancer.com/membership/">Freelancer Plus</a>
+        </div>
+      </div>
+      <div class="m-group">
+        <button class="m-toggle" aria-expanded="false" aria-controls="msub3">Solutions
+          <svg class="chev" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="m-sub" id="msub3">
+          <a href="https://www.freelancer.com/enterprise/">Enterprise solutions</a>
+          <a href="https://www.freelancer.com/verified/">Verified by Freelancer</a>
+          <a href="https://www.freelancer.com/local/">Local jobs</a>
+        </div>
+      </div>
+      <div class="m-links">
+        <a class="m-link" href="https://www.freelancer.com/login">Log In</a>
+        <a class="m-link accent" href="https://www.freelancer.com/signup">Sign Up</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= Hero ================= -->
+  <section class="hero container" aria-labelledby="errTitle">
+    <div class="hero-copy">
+      <p class="status" aria-label="404 — Page not found">
+        <span class="chip" aria-hidden="true">404</span>
+        <span class="status-text" aria-hidden="true">Page not found</span>
+      </p>
+      <h1 id="errTitle">We <span >almost</span> found your page.</h1>
+      <p class="lede">It keeps slipping away. Let’s build something easier to find.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.freelancer.com/projects/post/">
+          Post a Project
+          <span class="arrow-bubble" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="panel">
+        <div class="live-badge" aria-hidden="true"><span class="live-dot"></span>Build cam · Live</div>
+        <!-- ===== The Runaway Page — inline SVG animation ===== -->
+        <svg id="stage" viewBox="0 0 640 470" role="group" aria-labelledby="stTitle stDesc">
+          <title id="stTitle">The Runaway Page</title>
+          <desc id="stDesc">A tiny construction crew builds a webpage tile by tile. Just before the last piece snaps into place, it wriggles free and escapes to the corner. The crew jumps in surprise and reaches for it, but the cheeky piece sneaks back and the chase starts again, on a loop.</desc>
+          <defs>
+            <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.6" fill="var(--dot)"/>
+            </pattern>
+            <g id="exShape">
+              <polygon points="13,0 6,2.5 9.2,9.2 2.5,6 0,13 -2.5,6 -9.2,9.2 -6,2.5 -13,0 -6,-2.5 -9.2,-9.2 -2.5,-6 0,-13 2.5,-6 9.2,-9.2 6,-2.5" fill="var(--gold)"/>
+              <text x="0" y="5" text-anchor="middle" font-family="Roboto, sans-serif" font-weight="900" font-size="14" fill="#1F2A44">!</text>
+            </g>
+            <g id="sparkShape">
+              <path d="M0,-9 L2.2,-2.2 9,0 2.2,2.2 0,9 -2.2,2.2 -9,0 -2.2,-2.2 Z" fill="var(--yellow)" stroke="#E1B000" stroke-width="1"/>
+            </g>
+          </defs>
+
+          <rect width="640" height="470" fill="url(#dots)"/>
+
+          <!-- Ground -->
+          <line x1="36" y1="432" x2="604" y2="432" stroke="var(--line)" stroke-width="3" stroke-linecap="round" opacity=".18"/>
+          <ellipse cx="286" cy="437" rx="212" ry="11" fill="var(--shadow)"/>
+
+          <!-- Page under construction -->
+          <g id="page">
+            <rect x="120" y="96" width="320" height="300" rx="16" fill="var(--paper)" stroke="var(--line)" stroke-width="4"/>
+            <circle cx="146" cy="120" r="5.5" fill="var(--pink)"/>
+            <circle cx="164" cy="120" r="5.5" fill="var(--gold)"/>
+            <circle cx="182" cy="120" r="5.5" fill="var(--blue)"/>
+            <line x1="136" y1="138" x2="424" y2="138" stroke="var(--line)" stroke-width="2" opacity=".14"/>
+            <!-- tiles -->
+            <g>
+              <rect x="140" y="156" width="84" height="76" rx="10" fill="var(--yellow)"/>
+              <rect x="152" y="176" width="60" height="7" rx="3.5" fill="#fff" opacity=".9"/>
+              <rect x="152" y="190" width="40" height="7" rx="3.5" fill="#fff" opacity=".9"/>
+            </g>
+            <g>
+              <rect x="238" y="156" width="84" height="76" rx="10" fill="var(--blue)"/>
+              <circle cx="260" cy="184" r="9" fill="#fff" opacity=".92"/>
+              <rect x="276" y="176" width="34" height="7" rx="3.5" fill="#fff" opacity=".92"/>
+              <rect x="252" y="198" width="58" height="7" rx="3.5" fill="#fff" opacity=".92"/>
+            </g>
+            <g>
+              <rect x="336" y="156" width="84" height="76" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="3"/>
+              <rect x="348" y="176" width="56" height="7" rx="3.5" fill="var(--line)" opacity=".35"/>
+              <rect x="348" y="190" width="38" height="7" rx="3.5" fill="var(--line)" opacity=".35"/>
+            </g>
+            <g>
+              <rect x="140" y="248" width="84" height="76" rx="10" fill="var(--pink)"/>
+              <rect x="152" y="268" width="60" height="7" rx="3.5" fill="#fff" opacity=".92"/>
+              <rect x="152" y="282" width="42" height="7" rx="3.5" fill="#fff" opacity=".92"/>
+            </g>
+            <g>
+              <rect x="238" y="248" width="84" height="76" rx="10" fill="var(--gold)"/>
+              <circle cx="282" cy="280" r="10" fill="#fff" opacity=".92"/>
+              <rect x="252" y="300" width="58" height="7" rx="3.5" fill="#fff" opacity=".92"/>
+            </g>
+            <!-- THE empty slot -->
+            <rect x="336" y="248" width="84" height="76" rx="10" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="9 8" opacity=".75"/>
+            <rect x="140" y="340" width="280" height="36" rx="10" fill="var(--line)" opacity=".08"/>
+          </g>
+
+          <!-- Ladder -->
+          <g stroke="var(--gold)" stroke-width="6" stroke-linecap="round">
+            <line x1="470" y1="430" x2="452" y2="122"/>
+            <line x1="500" y1="430" x2="482" y2="122"/>
+            <line x1="456" y1="180" x2="486" y2="180"/>
+            <line x1="458" y1="232" x2="488" y2="232"/>
+            <line x1="461" y1="284" x2="491" y2="284"/>
+            <line x1="464" y1="336" x2="494" y2="336"/>
+            <line x1="466" y1="388" x2="496" y2="388"/>
+          </g>
+
+          <!-- Ladder guy -->
+          <g id="lg">
+            <circle cx="467" cy="152" r="13" fill="var(--yellow)"/>
+            <circle cx="460" cy="151" r="2.6" fill="#1F2A44"/>
+            <circle cx="469" cy="151" r="2.6" fill="#1F2A44"/>
+            <path d="M453 145 A15 15 0 0 1 481 145 Z" fill="var(--pink)"/>
+            <rect x="450" y="143" width="34" height="5" rx="2.5" fill="var(--pink)"/>
+            <g id="hammer">
+              <line x1="477" y1="150" x2="454" y2="122" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
+              <rect x="443" y="108" width="16" height="18" rx="4" fill="var(--gold)"/>
+            </g>
+          </g>
+
+          <!-- Traffic cone -->
+          <g>
+            <ellipse cx="540" cy="433" rx="26" ry="5" fill="var(--shadow)"/>
+            <polygon points="540,382 559,430 521,430" fill="var(--gold)"/>
+            <path d="M530 404 L550 404 L554 415 L526 415 Z" fill="#fff" opacity=".9"/>
+            <rect x="516" y="427" width="48" height="7" rx="3.5" fill="var(--gold)"/>
+          </g>
+
+          <!-- Foreman (points, jumps, reaches) -->
+          <ellipse cx="84" cy="433" rx="27" ry="5" fill="var(--shadow)"/>
+          <g id="fmHop">
+            <line x1="74" y1="420" x2="72" y2="430" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
+            <line x1="94" y1="420" x2="96" y2="430" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="84" cy="404" r="22" fill="var(--pink)"/>
+            <g id="hatF">
+              <path d="M66 386 A18 18 0 0 1 102 386 Z" fill="var(--gold)"/>
+              <rect x="62" y="384" width="44" height="6" rx="3" fill="var(--gold)"/>
+            </g>
+            <circle cx="77" cy="401" r="3.4" fill="#fff"/>
+            <circle cx="91" cy="401" r="3.4" fill="#fff"/>
+            <circle cx="77" cy="401" r="1.6" fill="#1F2A44"/>
+            <circle cx="91" cy="401" r="1.6" fill="#1F2A44"/>
+            <g id="armF">
+              <line x1="102" y1="400" x2="130" y2="392" stroke="var(--pink)" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="132" cy="391" r="5" fill="var(--pink)"/>
+            </g>
+          </g>
+
+          <!-- Bo the carrier -->
+          <g id="bo">
+            <ellipse cx="368" cy="433" rx="28" ry="5" fill="var(--shadow)"/>
+            <g id="boHop">
+              <g class="bob">
+                <line x1="350" y1="398" x2="340" y2="378" stroke="var(--blue)" stroke-width="6" stroke-linecap="round"/>
+                <line x1="386" y1="398" x2="396" y2="378" stroke="var(--blue)" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="339" cy="376" r="4.5" fill="var(--blue)"/>
+                <circle cx="397" cy="376" r="4.5" fill="var(--blue)"/>
+                <rect x="348" y="390" width="40" height="40" rx="11" fill="var(--blue)"/>
+                <path d="M352 388 A16 16 0 0 1 384 388 Z" fill="var(--gold)"/>
+                <rect x="349" y="386" width="38" height="5.5" rx="2.75" fill="var(--gold)"/>
+                <circle cx="360" cy="406" r="3.4" fill="#fff"/>
+                <circle cx="376" cy="406" r="3.4" fill="#fff"/>
+                <circle cx="360" cy="406" r="1.6" fill="#1F2A44"/>
+                <circle cx="376" cy="406" r="1.6" fill="#1F2A44"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- Escape trail -->
+          <path id="trail" d="M374 240 Q 300 84 92 82" fill="none" stroke="var(--pink)" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 13" pathLength="100" opacity=".45"/>
+
+          <!-- Surprise marks -->
+          <g id="ex1" class="excl"><use href="#exShape" x="84" y="346"/></g>
+          <g id="ex2" class="excl"><use href="#exShape" x="368" y="342"/></g>
+          <g id="ex3" class="excl"><use href="#exShape" x="467" y="104"/></g>
+
+          <!-- Sparks -->
+          <g id="spark1" class="spark"><use href="#sparkShape" x="122" y="62"/></g>
+          <g id="spark2" class="spark"><use href="#sparkShape" x="56" y="122"/></g>
+
+          <!-- THE RUNAWAY PAGE (interactive: poke it!) -->
+          <g id="rt" transform="translate(86,84)" tabindex="0" role="button" aria-label="Poke the runaway page piece">
+            <g class="bob"><g id="rtWig"><g id="rtPoke">
+              <rect class="tile-body" x="-27" y="-27" width="54" height="54" rx="12" fill="#FFFFFF" stroke="var(--pink)" stroke-width="4"/>
+              <rect x="-16" y="-20" width="32" height="6" rx="3" fill="var(--pink)" opacity=".55"/>
+              <rect x="-16" y="-10" width="22" height="6" rx="3" fill="var(--pink)" opacity=".55"/>
+              <g id="rtEyes">
+                <circle cx="-8" cy="5" r="3.2" fill="#1F2A44"/>
+                <circle cx="8" cy="5" r="3.2" fill="#1F2A44"/>
+              </g>
+              <path d="M-8 12 Q0 19 8 12" stroke="#1F2A44" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <line x1="-8" y1="27" x2="-11" y2="36" stroke="#1F2A44" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="8" y1="27" x2="11" y2="36" stroke="#1F2A44" stroke-width="3.5" stroke-linecap="round"/>
+            </g></g></g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="stage-controls">
+        <button class="ctl" id="pauseBtn" aria-pressed="false" aria-label="Pause animation">
+          <svg class="ic-pause" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <svg class="ic-play" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19.5 12 7 4.8Z" fill="currentColor"/></svg>
+        </button>
+        <button class="ctl" id="replayBtn" aria-label="Replay animation">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M6.5 3.5v3.7h3.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="stage-caption"><strong>The Runaway Page</strong> · a six-second tragedy, on repeat.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Help links ================= -->
+  <section class="help-links" aria-label="Helpful links">
+    <div class="container help-inner" style="padding:0;">
+      <a href="https://www.freelancer.com/info/how-it-works/">How Freelancer Works</a>
+      <a href="https://www.freelancer.com/support/">Get Support</a>
+      <a href="https://www.freelancer.com/">Back to home</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Theme toggle ---------- */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  function syncThemeBtn(){
+    var dark = root.getAttribute('data-theme') === 'dark';
+    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  themeBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    root.style.colorScheme = next;
+    try { localStorage.setItem('fl-theme', next); } catch(e){}
+    syncThemeBtn();
+  });
+  syncThemeBtn();
+
+  /* ---------- Desktop dropdowns ---------- */
+  var navItems = Array.prototype.slice.call(document.querySelectorAll('.nav-item'));
+  function closeAllNav(except){
+    navItems.forEach(function(item){
+      if(item !== except){
+        item.classList.remove('open');
+        item.querySelector('.nav-link').setAttribute('aria-expanded','false');
+      }
+    });
+  }
+  navItems.forEach(function(item){
+    var btn = item.querySelector('.nav-link');
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var isOpen = item.classList.contains('open');
+      closeAllNav(item);
+      item.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+    btn.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowDown'){
+        e.preventDefault();
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+        var first = item.querySelector('.dropdown a');
+        if(first) first.focus();
+      }
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.nav-item')) closeAllNav(null);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeAllNav(null);
+  });
+
+  /* ---------- Mobile menu ---------- */
+  var burger = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){
+    var open = mobileMenu.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  document.addEventListener('click', function(e){
+    if(mobileMenu.classList.contains('open') &&
+       !e.target.closest('#mobileMenu') && !e.target.closest('#hamburger')){
+      mobileMenu.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.setAttribute('aria-label','Open menu');
+    }
+  });
+  document.querySelectorAll('.m-group').forEach(function(group){
+    var toggle = group.querySelector('.m-toggle');
+    toggle.addEventListener('click', function(){
+      var open = group.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+  });
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 1020 && mobileMenu.classList.contains('open')){
+      mobileMenu.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.setAttribute('aria-label','Open menu');
+    }
+  });
+
+  /* ---------- Stage: pause / replay / poke ---------- */
+  var stage = document.getElementById('stage');
+  var pauseBtn = document.getElementById('pauseBtn');
+  var replayBtn = document.getElementById('replayBtn');
+  var paused = false;
+
+  function syncPauseBtn(){
+    pauseBtn.classList.toggle('paused', paused);
+    pauseBtn.setAttribute('aria-pressed', String(paused));
+    pauseBtn.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+  }
+  pauseBtn.addEventListener('click', function(){
+    paused = !paused;
+    stage.classList.toggle('paused', paused);
+    syncPauseBtn();
+  });
+
+  replayBtn.addEventListener('click', function(){
+    if(paused){ paused = false; stage.classList.remove('paused'); syncPauseBtn(); }
+    var anims = null;
+    try { anims = stage.getAnimations && stage.getAnimations({subtree:true}); } catch(e){}
+    if(anims && anims.length){
+      anims.forEach(function(a){ try { a.currentTime = 0; } catch(e){} });
+    } else {
+      /* Fallback: hard-restart all CSS animations */
+      stage.classList.add('noanim');
+      void stage.getBoundingClientRect();
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){ stage.classList.remove('noanim'); });
+      });
+    }
+  });
+
+  /* Poke the runaway page piece */
+  var rt = document.getElementById('rt');
+  var rtPoke = document.getElementById('rtPoke');
+  function poke(){
+    rtPoke.classList.remove('poked');
+    void rtPoke.getBoundingClientRect();
+    rtPoke.classList.add('poked');
+  }
+  rt.addEventListener('click', poke);
+  rt.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); poke(); }
+  });
+})();
+</script>
+
+<!--
+  ===================== DELIVERY NOTES =====================
+  HTTP 404 (keep the real status code — never 200):
+    • Apache ......... ErrorDocument 404 /404.html  (.htaccess or vhost)
+    • nginx .......... error_page 404 /404.html;  (inside server block)
+    • Node/Express ... app.use((req,res)=>res.status(404).sendFile(path.join(__dirname,'404.html')));
+    • Netlify/Vercel . place this file as /404.html at the publish root.
+
+  Export-ready assets (no native exports needed):
+    • PNG/JPEG previews ... screenshot at 1440px and 375px in both themes
+      (the theme is driven by [data-theme], so it can be forced for captures).
+    • Static poster frame . the prefers-reduced-motion pose (escaped tile + surprised crew).
+    • Figma/XD/PSD/AI .... all artwork is crisp inline SVG — paste directly into any design tool.
+    • GIF (<15s) ......... record two loops of the 6s timeline (12s) at 1440×~1100.
+
+  Concept — "The Runaway Page": the crew nearly finishes the missing page,
+  but its final piece keeps escaping. Animation loop: 6s, seamless, pausable, replayable.
+-->
+</body>
+</html>

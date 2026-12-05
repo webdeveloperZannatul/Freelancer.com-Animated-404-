@@ -1,0 +1,161 @@
+<svg id="stage" viewBox="0 0 640 470" role="group" aria-labelledby="stTitle stDesc" xmlns="http://www.w3.org/2000/svg">
+          <title id="stTitle">The Runaway Page</title>
+          <desc id="stDesc">A tiny construction crew builds a webpage tile by tile. Just before the last piece snaps into place, it wriggles free and escapes to the corner. The crew jumps in surprise and reaches for it, but the cheeky piece sneaks back and the chase starts again, on a loop.</desc>
+          <defs>
+            <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.6" fill="var(--dot)"></circle>
+            </pattern>
+            <g id="exShape">
+              <polygon points="13,0 6,2.5 9.2,9.2 2.5,6 0,13 -2.5,6 -9.2,9.2 -6,2.5 -13,0 -6,-2.5 -9.2,-9.2 -2.5,-6 0,-13 2.5,-6 9.2,-9.2 6,-2.5" fill="var(--gold)"></polygon>
+              <text x="0" y="5" text-anchor="middle" font-family="Roboto, sans-serif" font-weight="900" font-size="14" fill="#1F2A44">!</text>
+            </g>
+            <g id="sparkShape">
+              <path d="M0,-9 L2.2,-2.2 9,0 2.2,2.2 0,9 -2.2,2.2 -9,0 -2.2,-2.2 Z" fill="var(--yellow)" stroke="#E1B000" stroke-width="1"></path>
+            </g>
+          </defs>
+
+          <rect width="640" height="470" fill="url(#dots)"></rect>
+
+          <!-- Ground -->
+          <line x1="36" y1="432" x2="604" y2="432" stroke="var(--line)" stroke-width="3" stroke-linecap="round" opacity=".18"></line>
+          <ellipse cx="286" cy="437" rx="212" ry="11" fill="var(--shadow)"></ellipse>
+
+          <!-- Page under construction -->
+          <g id="page">
+            <rect x="120" y="96" width="320" height="300" rx="16" fill="var(--paper)" stroke="var(--line)" stroke-width="4"></rect>
+            <circle cx="146" cy="120" r="5.5" fill="var(--pink)"></circle>
+            <circle cx="164" cy="120" r="5.5" fill="var(--gold)"></circle>
+            <circle cx="182" cy="120" r="5.5" fill="var(--blue)"></circle>
+            <line x1="136" y1="138" x2="424" y2="138" stroke="var(--line)" stroke-width="2" opacity=".14"></line>
+            <!-- tiles -->
+            <g>
+              <rect x="140" y="156" width="84" height="76" rx="10" fill="var(--yellow)"></rect>
+              <rect x="152" y="176" width="60" height="7" rx="3.5" fill="#fff" opacity=".9"></rect>
+              <rect x="152" y="190" width="40" height="7" rx="3.5" fill="#fff" opacity=".9"></rect>
+            </g>
+            <g>
+              <rect x="238" y="156" width="84" height="76" rx="10" fill="var(--blue)"></rect>
+              <circle cx="260" cy="184" r="9" fill="#fff" opacity=".92"></circle>
+              <rect x="276" y="176" width="34" height="7" rx="3.5" fill="#fff" opacity=".92"></rect>
+              <rect x="252" y="198" width="58" height="7" rx="3.5" fill="#fff" opacity=".92"></rect>
+            </g>
+            <g>
+              <rect x="336" y="156" width="84" height="76" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="3"></rect>
+              <rect x="348" y="176" width="56" height="7" rx="3.5" fill="var(--line)" opacity=".35"></rect>
+              <rect x="348" y="190" width="38" height="7" rx="3.5" fill="var(--line)" opacity=".35"></rect>
+            </g>
+            <g>
+              <rect x="140" y="248" width="84" height="76" rx="10" fill="var(--pink)"></rect>
+              <rect x="152" y="268" width="60" height="7" rx="3.5" fill="#fff" opacity=".92"></rect>
+              <rect x="152" y="282" width="42" height="7" rx="3.5" fill="#fff" opacity=".92"></rect>
+            </g>
+            <g>
+              <rect x="238" y="248" width="84" height="76" rx="10" fill="var(--gold)"></rect>
+              <circle cx="282" cy="280" r="10" fill="#fff" opacity=".92"></circle>
+              <rect x="252" y="300" width="58" height="7" rx="3.5" fill="#fff" opacity=".92"></rect>
+            </g>
+            <!-- THE empty slot -->
+            <rect x="336" y="248" width="84" height="76" rx="10" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="9 8" opacity=".75"></rect>
+            <rect x="140" y="340" width="280" height="36" rx="10" fill="var(--line)" opacity=".08"></rect>
+          </g>
+
+          <!-- Ladder -->
+          <g stroke="var(--gold)" stroke-width="6" stroke-linecap="round">
+            <line x1="470" y1="430" x2="452" y2="122"></line>
+            <line x1="500" y1="430" x2="482" y2="122"></line>
+            <line x1="456" y1="180" x2="486" y2="180"></line>
+            <line x1="458" y1="232" x2="488" y2="232"></line>
+            <line x1="461" y1="284" x2="491" y2="284"></line>
+            <line x1="464" y1="336" x2="494" y2="336"></line>
+            <line x1="466" y1="388" x2="496" y2="388"></line>
+          </g>
+
+          <!-- Ladder guy -->
+          <g id="lg">
+            <circle cx="467" cy="152" r="13" fill="var(--yellow)"></circle>
+            <circle cx="460" cy="151" r="2.6" fill="#1F2A44"></circle>
+            <circle cx="469" cy="151" r="2.6" fill="#1F2A44"></circle>
+            <path d="M453 145 A15 15 0 0 1 481 145 Z" fill="var(--pink)"></path>
+            <rect x="450" y="143" width="34" height="5" rx="2.5" fill="var(--pink)"></rect>
+            <g id="hammer">
+              <line x1="477" y1="150" x2="454" y2="122" stroke="var(--line)" stroke-width="5" stroke-linecap="round"></line>
+              <rect x="443" y="108" width="16" height="18" rx="4" fill="var(--gold)"></rect>
+            </g>
+          </g>
+
+          <!-- Traffic cone -->
+          <g>
+            <ellipse cx="540" cy="433" rx="26" ry="5" fill="var(--shadow)"></ellipse>
+            <polygon points="540,382 559,430 521,430" fill="var(--gold)"></polygon>
+            <path d="M530 404 L550 404 L554 415 L526 415 Z" fill="#fff" opacity=".9"></path>
+            <rect x="516" y="427" width="48" height="7" rx="3.5" fill="var(--gold)"></rect>
+          </g>
+
+          <!-- Foreman (points, jumps, reaches) -->
+          <ellipse cx="84" cy="433" rx="27" ry="5" fill="var(--shadow)"></ellipse>
+          <g id="fmHop">
+            <line x1="74" y1="420" x2="72" y2="430" stroke="var(--line)" stroke-width="5" stroke-linecap="round"></line>
+            <line x1="94" y1="420" x2="96" y2="430" stroke="var(--line)" stroke-width="5" stroke-linecap="round"></line>
+            <circle cx="84" cy="404" r="22" fill="var(--pink)"></circle>
+            <g id="hatF">
+              <path d="M66 386 A18 18 0 0 1 102 386 Z" fill="var(--gold)"></path>
+              <rect x="62" y="384" width="44" height="6" rx="3" fill="var(--gold)"></rect>
+            </g>
+            <circle cx="77" cy="401" r="3.4" fill="#fff"></circle>
+            <circle cx="91" cy="401" r="3.4" fill="#fff"></circle>
+            <circle cx="77" cy="401" r="1.6" fill="#1F2A44"></circle>
+            <circle cx="91" cy="401" r="1.6" fill="#1F2A44"></circle>
+            <g id="armF">
+              <line x1="102" y1="400" x2="130" y2="392" stroke="var(--pink)" stroke-width="7" stroke-linecap="round"></line>
+              <circle cx="132" cy="391" r="5" fill="var(--pink)"></circle>
+            </g>
+          </g>
+
+          <!-- Bo the carrier -->
+          <g id="bo">
+            <ellipse cx="368" cy="433" rx="28" ry="5" fill="var(--shadow)"></ellipse>
+            <g id="boHop">
+              <g class="bob">
+                <line x1="350" y1="398" x2="340" y2="378" stroke="var(--blue)" stroke-width="6" stroke-linecap="round"></line>
+                <line x1="386" y1="398" x2="396" y2="378" stroke="var(--blue)" stroke-width="6" stroke-linecap="round"></line>
+                <circle cx="339" cy="376" r="4.5" fill="var(--blue)"></circle>
+                <circle cx="397" cy="376" r="4.5" fill="var(--blue)"></circle>
+                <rect x="348" y="390" width="40" height="40" rx="11" fill="var(--blue)"></rect>
+                <path d="M352 388 A16 16 0 0 1 384 388 Z" fill="var(--gold)"></path>
+                <rect x="349" y="386" width="38" height="5.5" rx="2.75" fill="var(--gold)"></rect>
+                <circle cx="360" cy="406" r="3.4" fill="#fff"></circle>
+                <circle cx="376" cy="406" r="3.4" fill="#fff"></circle>
+                <circle cx="360" cy="406" r="1.6" fill="#1F2A44"></circle>
+                <circle cx="376" cy="406" r="1.6" fill="#1F2A44"></circle>
+              </g>
+            </g>
+          </g>
+
+          <!-- Escape trail -->
+          <path id="trail" d="M374 240 Q 300 84 92 82" fill="none" stroke="var(--pink)" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 13" pathLength="100" opacity=".45"></path>
+
+          <!-- Surprise marks -->
+          <g id="ex1" class="excl"><use href="#exShape" x="84" y="346"></use></g>
+          <g id="ex2" class="excl"><use href="#exShape" x="368" y="342"></use></g>
+          <g id="ex3" class="excl"><use href="#exShape" x="467" y="104"></use></g>
+
+          <!-- Sparks -->
+          <g id="spark1" class="spark"><use href="#sparkShape" x="122" y="62"></use></g>
+          <g id="spark2" class="spark"><use href="#sparkShape" x="56" y="122"></use></g>
+
+          <!-- THE RUNAWAY PAGE (interactive: poke it!) -->
+          <g id="rt" transform="translate(86,84)" tabindex="0" role="button" aria-label="Poke the runaway page piece">
+            <g class="bob"><g id="rtWig"><g id="rtPoke">
+              <rect class="tile-body" x="-27" y="-27" width="54" height="54" rx="12" fill="#FFFFFF" stroke="var(--pink)" stroke-width="4"></rect>
+              <rect x="-16" y="-20" width="32" height="6" rx="3" fill="var(--pink)" opacity=".55"></rect>
+              <rect x="-16" y="-10" width="22" height="6" rx="3" fill="var(--pink)" opacity=".55"></rect>
+              <g id="rtEyes">
+                <circle cx="-8" cy="5" r="3.2" fill="#1F2A44"></circle>
+                <circle cx="8" cy="5" r="3.2" fill="#1F2A44"></circle>
+              </g>
+              <path d="M-8 12 Q0 19 8 12" stroke="#1F2A44" stroke-width="2.6" fill="none" stroke-linecap="round"></path>
+              <line x1="-8" y1="27" x2="-11" y2="36" stroke="#1F2A44" stroke-width="3.5" stroke-linecap="round"></line>
+              <line x1="8" y1="27" x2="11" y2="36" stroke="#1F2A44" stroke-width="3.5" stroke-linecap="round"></line>
+            </g></g></g>
+          </g>
+        </svg>
